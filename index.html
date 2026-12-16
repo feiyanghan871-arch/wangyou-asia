@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>忘忧 · AI 应用开发作品集 | wangyou.asia</title>
+  <meta name="description" content="忘忧的 AI 应用开发作品集。通过忘忧知策，演示财税 RAG 的检索、引用、拒答与评测。">
+  <meta name="theme-color" content="#f3f8f6">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳过导航</a>
+  <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v14m-6-6 6 6 6-6M4 20h16"/></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  </svg>
+  <div class="sky">
+    <header class="wrap">
+      <a class="brand" href="#top"><img alt="" src="assets/mark.svg" width="34" height="34">wangyou<span>.asia</span></a>
+      <nav aria-label="主导航"><a href="#project">项目展示</a><a href="#case">技术复盘</a><a href="#data">评测数据</a></nav>
+      <a class="download" href="assets/wangyou-zhice.pdf" download="忘忧知策-项目简介.pdf"><svg><use href="#down"/></svg>项目简介<span> PDF</span></a>
+    </header>
+    <main id="main" class="wrap hero">
+      <div class="intro">
+        <div class="direction"><i></i>AI 应用开发<span> / </span>RAG</div>
+        <h1>你好，我是<span>忘忧</span><em>。</em></h1>
+        <p>我在做一款财税知识库。<br>点一下 AI 回答里的编号，就能核对政策原文。<br class="wide">如果依据不足，系统会告诉你还缺什么。</p>
+        <div class="cta">
+          <a class="primary" href="#project">看我的项目<svg><use href="#go"/></svg></a>
+          <a class="secondary" href="#case">读一次漏答复盘<svg><use href="#go"/></svg></a>
+        </div>
+      </div>
+      <div class="illustration"><img src="assets/lily.svg" width="640" height="518" fetchpriority="high" alt="橙色萱草，别名忘忧草"></div>
+    </main>
+  </div>
+
+  <section id="project" class="wrap block project" aria-labelledby="project-name">
+    <div class="project-intro">
+      <div class="eyebrow">代表项目</div>
+      <h2 id="project-name"><img src="assets/project.svg" alt="" width="39" height="39">忘忧知策</h2>
+      <h3>财税政策检索与问答</h3>
+      <p>面向上海办税场景。我在已有的多租户框架上改造了条款检索、引用核对和证据不足时的拒答逻辑。</p>
+      <p>用户可以只查原文，也可以让 DeepSeek 结合检索片段回答。点击回答中的编号，能核对这轮引用的政策和适用日期。</p>
+      <div class="stack" aria-label="项目技术栈">Vue 3 · FastAPI · ONNX · DeepSeek</div>
+      <a class="secondary" href="#pipeline">查看处理流程<svg><use href="#go"/></svg></a>
+    </div>
+    <figure class="gallery">
+      <div class="gallery-tabs" role="group" aria-label="切换项目截图">
+        <button aria-pressed="true" data-image="assistant">问答首页</button>
+        <button aria-pressed="false" data-image="sources">原文引用</button>
+        <button aria-pressed="false" data-image="trace">检索过程</button>
+        <button aria-pressed="false" data-image="evaluation">评测台</button>
+        <button aria-pressed="false" data-image="mobile">手机端</button>
+      </div>
+      <a id="enlarge" class="shot" href="assets/wy-assistant.png" aria-label="放大当前截图">
+        <img id="preview" src="assets/wy-assistant.png" alt="问答界面，可切换智能问答与查原文" width="1440" height="900">
+        <span><svg><use href="#zoom"/></svg></span>
+      </a>
+      <figcaption><span id="caption" aria-live="polite">智能问答与查原文共用一个输入框</span><small>实测截图 · 点击放大</small></figcaption>
+    </figure>
+  </section>
+  <section id="pipeline" class="wrap pipeline" aria-label="处理流程">
+    <h2>一个问题怎样得到回答？</h2>
+    <ol>
+      <li><b>确定范围</b><p>检查资料访问权限，结合本轮问题和同一范围内的对话补全条件。</p></li>
+      <li><b>找到条款</b><p>融合关键词和向量排名，按业务条件补充文号、条款与操作步骤。</p></li>
+      <li><b>保留上下文</b><p>本地 BGE 重排，补回小节标题，校验适用期间、数值和地区。</p></li>
+      <li><b>选择回答方式</b><p>一般问答走 DeepSeek，支持的印花税计算走本地规则。依据不足时拒答或追问。</p></li>
+    </ol>
+  </section>
+  <section id="case" class="case block" aria-labelledby="case-title">
+    <div class="wrap">
+      <div class="eyebrow">技术复盘 · 文书式完税证明</div>
+      <h2 id="case-title">两条依据都搜到了，<br>为什么只答对一半？</h2>
+      <div class="split">
+        <div>
+          <p class="challenge">“上海电子税务局开文书式完税证明，可以按缴款时间查吗？开完如何下载 PDF？”</p>
+          <p>这是一道模拟业务题。首测时，查询条件和下载步骤都进了重排前五。问题出在下一步，组装给模型的上下文时，系统丢掉了查询条件。</p>
+          <a class="secondary" target="_blank" rel="noopener noreferrer" href="https://shanghai.chinatax.gov.cn/zcfw/rdwd/202408/t473011.html">核对上海税务指南<svg><use href="#go"/></svg></a>
+        </div>
+        <div class="replay">
+          <div class="stage-tabs" role="group" aria-label="选择复测阶段">
+            <button aria-pressed="true" data-step="0">首次测试</button>
+            <button aria-pressed="false" data-step="1">补回步骤</button>
+            <button aria-pressed="false" data-step="2">补回标题</button>
+          </div>
+          <div aria-live="polite" class="report">
+            <span id="verdict" class="partial">部分通过</span>
+            <h3 id="stageTitle">下载答对了，查询条件漏了</h3>
+            <p id="detail">模型只看到了下载步骤。它给出了 PDF 下载入口，却说无法确认能否按缴款时间查询。</p>
+            <dl>
+              <div><dt>正文引用的关键依据</dt><dd id="cited">1 / 2</dd></div>
+              <div><dt>同批复核通过题数</dt><dd id="passed">17 / 18</dd></div>
+            </dl>
+          </div>
+          <small>2026.12.14 · V3 历史评测摘要，含 4 道拒答题</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data" class="wrap block data" aria-labelledby="results">
+    <div class="eyebrow">评测数据 · 本机记录</div>
+    <h2 id="results">条款规则带来了多少提升？</h2>
+    <p>用 22 份公开资料和同一组 28 道已知可答题，对照四种检索方案。每题计算重排后前五条结果覆盖了多少标注依据，再取平均。</p>
+    <div class="chart" role="group" aria-label="切换检索指标">
+      <div class="metric-tabs">
+        <button data-metric="after5" aria-pressed="true">证据覆盖率 @5</button>
+        <button data-metric="rr5" aria-pressed="false">MRR @5</button>
+        <button data-metric="p95" aria-pressed="false">检索 P95</button>
+      </div>
+      <div class="bars" aria-live="polite">
+        <div><span>关键词</span><i><b></b></i><strong>65.5%</strong></div>
+        <div><span>向量</span><i><b></b></i><strong>67.6%</strong></div>
+        <div><span>混合 RRF</span><i><b></b></i><strong>67.6%</strong></div>
+        <div><span>混合 RRF + 条款</span><i><b></b></i><strong>100.0%</strong></div>
+        <p id="metricText">加入条款规则后，覆盖率从 67.6% 提升到 100%。这些题已参与优化，结果不能代表新问题的回答准确率。</p>
+      </div>
+    </div>
+    <p class="note">2026.12.14　四组各运行 28 次，只测检索。次日另做 36 题回归，28 题上下文完整、8 题按预期拒答。9 轮对话测试中，4 轮由 DeepSeek 回答，5 轮拒答或要求补充信息。</p>
+    <a href="assets/metrics.json" class="secondary" download="wangyou-retrieval.json">下载检索对照数据<svg><use href="#down"/></svg></a>
+  </section>
+  <footer><div class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">wangyou<span>.asia</span></a><a href="#top">返回顶部 ↑</a></div></footer>
+  <dialog aria-label="项目截图"><button id="close" aria-label="关闭截图">×</button><img alt="" id="full"></dialog>
+</body>
+</html>
