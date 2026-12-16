@@ -29,7 +29,7 @@
         <h1>你好，我是<span>忘忧</span><em>。</em></h1>
         <p>我在做一款财税知识库。<br>点一下 AI 回答里的编号，就能核对政策原文。<br class="wide">如果依据不足，系统会告诉你还缺什么。</p>
         <div class="cta">
-          <a class="primary" href="qa/index.html">体验在线问答<svg><use href="#go"/></svg></a>
+          <a class="primary" href="qa/">体验在线问答<svg><use href="#go"/></svg></a>
           <a class="secondary" href="#project">看项目与复盘<svg><use href="#go"/></svg></a>
         </div>
       </div>
@@ -43,9 +43,9 @@
       <h2 id="project-name"><img src="assets/project.svg" alt="" width="39" height="39">忘忧知策</h2>
       <h3>财税政策检索与问答</h3>
       <p>面向上海办税场景。我在已有的多租户框架上改造了条款检索、引用核对和证据不足时的拒答逻辑。</p>
-      <p>公开版用 BM25 检索官方原文，再由 Cloudflare 上的 BGE 重排、GLM 生成带引用的回答。点击编号可以核对依据。模型不可用时，仍能在浏览器里查原文。</p>
+      <p>公开版支持多轮追问。可以切换关键词、向量与混合检索，展开检索过程，点编号核对条款。云端用 BGE 重排和 GLM 生成回答，模型不可用时仍能在浏览器查原文。</p>
       <div class="stack" aria-label="本地完整版技术栈">本地版 · Vue 3 · FastAPI · ONNX · DeepSeek</div>
-      <a class="secondary" href="qa/index.html">提问与查原文<svg><use href="#go"/></svg></a>
+      <a class="secondary" href="qa/#/dashboard">打开评测工作台<svg><use href="#go"/></svg></a>
     </div>
     <figure class="gallery">
       <div class="gallery-tabs" role="group" aria-label="切换项目截图">

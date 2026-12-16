@@ -1,64 +1,18 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f8f5">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#08786f">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://wangyou-zhice-demo.wangyou-zhice-demo.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>忘忧知策 · 财税政策问答</title>
-  <meta name="description" content="查阅上海办税指南与全国财税政策，逐条核对官方原文。">
-  <link rel="icon" href="../assets/mark.svg">
-  <link rel="stylesheet" href="qa.css">
-  <script type="module" src="app.mjs?v=2"></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://wangyou-zhice-demo.wangyou-zhice-demo.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" href="/qa/wangyou.svg">
+  <title>智能问答 · 忘忧知策</title>
+  <script type="module" crossorigin src="/qa/res/index-BFYJ_-d9.js"></script>
+  <link rel="stylesheet" crossorigin href="/qa/res/index-CvwPkGYA.css">
 </head>
 <body>
-  <header>
-    <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="33" height="33">忘忧知策</a>
-    <a href="../#project" class="back"><span aria-hidden="true">←</span> 返回作品集</a>
-  </header>
-  <main>
-    <section class="intro">
-      <div class="title">
-        <div class="scope">财税政策问答 <span> / </span> 公开体验</div>
-        <h1>想查哪条<span>政策？</span></h1>
-        <p>全国财税政策与上海办税指南 · 22 份官方资料节选</p>
-      </div>
-      <img class="flower" src="../assets/lily.svg" alt="">
-    </section>
-    <form id="ask">
-      <div class="composer">
-        <textarea name="question" id="q" rows="2" required maxlength="200" aria-label="输入你的财税问题" placeholder="例如，2026 年小规模纳税人按季申报，增值税起征点是多少？"></textarea>
-        <div class="toolbar">
-          <div class="modes" role="group" aria-label="选择查询方式">
-            <button type="button" id="ai" aria-pressed="false" hidden>智能问答</button>
-            <button type="button" id="local" aria-pressed="true">查原文</button>
-          </div>
-          <small id="counter">0 / 200</small>
-          <button id="send" type="submit"><span>查询</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
-        </div>
-      </div>
-      <div class="privacy"><span id="privacy">在浏览器内检索，不上传问题。</span> 请勿填写税号、姓名等真实信息。</div>
-    </form>
-    <div id="notice" role="status" aria-live="polite"></div>
-    <section id="examples">
-      <h2>从一个问题开始</h2>
-      <div id="suggestions">
-        <button><span>增值税</span><b>2026 年，小规模纳税人按季申报的增值税起征点是多少？</b></button>
-        <button><span>汇算清缴</span><b>上海居民企业 2025 年度经营亏损，还需要汇算清缴吗？</b></button>
-        <button><span>电子税务局</span><b>在上海开文书式完税证明，能按缴款时间查吗？如何下载 PDF？</b></button>
-        <button><span>印花税</span><b>企业间动产买卖合同的印花税税率是多少？单列的增值税计入税基吗？</b></button>
-      </div>
-    </section>
-    <section id="result" aria-label="本次查询结果" hidden>
-      <div class="result-head"><strong id="label"></strong><button id="reset">换个问题 ↺</button></div>
-      <h2 id="question"></h2>
-      <div id="answer"></div>
-      <p id="trace"></p>
-      <div id="sources"></div>
-    </section>
-    <footer>资料快照截至 2026 年 12 月，每次独立提问。仅供项目演示，办理前请核对最新官方原文。</footer>
-    <noscript>请启用 JavaScript 以查询政策原文。</noscript>
-  </main>
+  <div id="app"><p>正在打开忘忧知策…</p></div>
+  <noscript>请启用 JavaScript 以使用问答工作台。</noscript>
 </body>
 </html>
