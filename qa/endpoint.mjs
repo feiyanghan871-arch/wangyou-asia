@@ -1,2 +1,1 @@
-// Set only after the live worker passes origin, generation and quota tests.
-export const endpoint='';
+export const endpoint='https://wangyou-zhice-demo.wangyou-zhice-demo.workers.dev/ask';

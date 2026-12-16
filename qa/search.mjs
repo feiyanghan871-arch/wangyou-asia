@@ -1,6 +1,6 @@
 import data from './corpus.mjs';
 export const {docs,chunks}=data;
-export const version='wy-20261216-1';
+export const version='wy-20261216-2';
 export const byId=new Map(chunks.map(c=>[c.id,c]));
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{Script=Han}a-z0-9%]/gu,'');
 const tokens=s=>{
@@ -30,7 +30,7 @@ function rank(q){
 }
 const refuse=reason=>({reason,ids:[],pins:[],generate:false});
 export function retrieve(question){
-  const q=question.normalize('NFKC').trim();
+  const q=question.normalize('NFKC').trim().replace(/(\d)\s+(?=年|万|元|月)/g,'$1');
   if(q.length<2||q.length>200)return refuse('请输入 2 到 200 字的具体问题。');
   if(/(?:\d[\s-]*){11}|[\w.+-]+@[\w.-]+|sk-[\w-]{10}|身份证号|纳税人识别号|[0-9A-Z]{18}/i.test(q))
     return refuse('问题里可能有个人信息或凭证。请删掉证件号、电话、税号和密钥，再使用虚构金额提问。');
@@ -60,8 +60,9 @@ export function retrieve(question){
   function add(...ids){for(const id of ids){if(!byId.has(id))throw Error('Missing source '+id);if(!pins.includes(id))pins.push(id)}}
   if(stamp&&/不动产|房屋买卖|土地使用权/.test(q))return refuse('只收录了动产买卖合同税率，不能用于不动产或土地使用权交易。');
   if(proof){
-    if(/表格式/.test(q)&&!/连续|汇总|文书/.test(q))add('sh_etax_correct:15','sh_etax_correct:21');
-    else add('sh_etax_correct:29');
+    const table=/表格式/.test(q),letter=/连续|汇总|文书/.test(q);
+    if(letter||!table)add('sh_etax_correct:29');
+    if(table||!letter)add('sh_etax_correct:15','sh_etax_correct:21');
     add('sh_etax_correct:12');
   }else if(stamp){
     if(/买卖|设备|采购|购销|货款|动产|销售合同/.test(q)&&!/不动产|房屋买卖|土地/.test(q))
@@ -128,6 +129,8 @@ export function retrieve(question){
   const ids=[...pins];
   for(const x of ranked){
     if(ids.length>=8)break;
+    // The PDF button and the query filters differ between forms in the same guide.
+    if(proof&&x.doc==='sh_etax_correct'&&!pins.includes(x.id))continue;
     if(candidateDocs.size&&!candidateDocs.has(x.doc))continue;
     if(!ids.includes(x.id)&&x.score>=Math.max(5,ranked[0].score*.32))ids.push(x.id);
   }

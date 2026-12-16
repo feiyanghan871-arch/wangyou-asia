@@ -1,5 +1,5 @@
-import {retrieve,docs,byId,version} from './search.mjs';
-import {endpoint} from './endpoint.mjs?v=1';
+import {retrieve,docs,byId,version} from './search.mjs?v=2';
+import {endpoint} from './endpoint.mjs?v=2';
 
 const el=id=>document.getElementById(id);
 const q=el('q'),ai=el('ai'),local=el('local'),send=el('send'),result=el('result');
@@ -117,8 +117,9 @@ el('ask').onsubmit=async event=>{
   const controller=new AbortController();
   active=controller;
   const timer=setTimeout(()=>controller.abort('timeout'),22000);
-  lock(true);result.hidden=true;el('examples').hidden=true;
-  el('notice').textContent='已检索到 '+plan.ids.length+' 个候选片段，正在重排并生成带引用的回答…';
+  lock(true);
+  show(question,'已找到相关原文','可以先查看下方条款。生成完成后，引用会按回答中的编号排列。',base,trace);
+  el('notice').textContent='正在重排并生成带引用的回答…';
   let response;
   try{
     const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
@@ -131,7 +132,9 @@ el('ask').onsubmit=async event=>{
   }finally{
     clearTimeout(timer);
     if(active===controller){active=null;lock(false);}
+    else response=null;
   }
+  if(!response)return;
   const ids=Array.isArray(response.ids)&&response.ids.length>0&&response.ids.length<=5&&
     response.ids.every(id=>plan.ids.includes(id))?response.ids:null;
   if(response.type==='answer'&&ids&&typeof response.answer==='string'&&response.answer.length<=480&&
