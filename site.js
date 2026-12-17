@@ -20,7 +20,7 @@ bindToggle('image', key => {
   byId('preview').alt = byId('caption').textContent = images[key];
   byId('enlarge').href = path;
 });
-const dialog = document.querySelector('dialog');
+const dialog = byId('viewer');
 byId('enlarge').addEventListener('click', e => {
   if (!dialog.showModal || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
@@ -32,19 +32,76 @@ byId('close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 
 const stages = [
-  ['下载答对了，查询条件漏了', '模型只看到了下载步骤。它给出了 PDF 下载入口，却说无法确认能否按缴款时间查询。', 1, 17],
-  ['两条都引用了，仍然答不全', '补回第一步后，正文引用了两条依据。但缺少小节标题，模型仍然无法判断查询步骤是否属于文书式证明。', 2, 17],
-  ['恢复小节标题，两问都答对了', '我在同一文档的连续片段里向前找回“文书式”标题。再次测试时，回答同时说明了查询条件与 PDF 下载入口。', 2, 18]
+  {
+    title: '下载答对了，查询条件漏了',
+    detail: '重排后，下载步骤排第 2，查询步骤排第 5。组装上下文时，系统漏掉了查询步骤，模型只答出了下载方法。',
+    lookup: '未传入模型', cited: 1, passed: 17
+  },
+  {
+    title: '引用齐了，回答仍不完整',
+    detail: '查询步骤升到第 3 名，正文也引用了它。但这段话没带小节标题，模型无法确认它是否适用于文书式证明。',
+    lookup: '适用范围不明', cited: 2, passed: 17
+  },
+  {
+    title: '补回标题，两问都答对了',
+    detail: '我在同一文档中向前找回“开具完税证明（文书式）”标题，附在两个步骤上。排名没变，模型确认了可以按缴款时间查。',
+    lookup: '回答正确', cited: 2, passed: 18
+  }
 ];
 bindToggle('step', key => {
-  const [title, detail, cited, passed] = stages[Number(key)];
+  const {title, detail, lookup, cited, passed} = stages[Number(key)];
+  byId('case').dataset.round = key;
+  byId('lookup-result').textContent = lookup;
+  byId('lookup-icon').setAttribute('href', passed === 18 ? '#check' : '#warning');
   byId('stageTitle').textContent = title;
   byId('detail').textContent = detail;
-  byId('cited').textContent = cited + ' / 2';
-  byId('passed').textContent = passed + ' / 18';
-  byId('verdict').textContent = passed === 18 ? '通过' : '部分通过';
-  byId('verdict').classList.toggle('partial', passed !== 18);
+  byId('cited').textContent = cited;
+  byId('passed').textContent = passed;
+  byId('verdict').textContent = passed === 18 ? '全部通过' : '部分通过';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype.animate) {
+    const reveal = [{opacity: .48, transform: 'translateY(4px)'}, {opacity: 1, transform: 'translateY(0)'}];
+    byId('report').animate(reveal, {duration: 270, easing: 'ease-out'});
+    document.querySelector('.lookup').animate(reveal, {duration: 270, easing: 'ease-out'});
+  }
 });
+const answers = byId('answers');
+byId('compare').addEventListener('click', () => answers.showModal());
+answers.addEventListener('click', event => {
+  if (event.target !== answers) return;
+  const box = answers.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) answers.close();
+});
+
+// The header follows the section currently visible, even after a deep link or back navigation.
+const header = document.querySelector('.masthead');
+const links = [...header.querySelectorAll('nav a')];
+const sections = links.map(link => document.querySelector(link.hash));
+let scheduled = false;
+function updateNav() {
+  scheduled = false;
+  const edge = header.offsetHeight;
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = atEnd ? byId('data') : sections.filter(section => section.getBoundingClientRect().top <= edge + 65).pop();
+  const bounds = byId('case').getBoundingClientRect();
+  header.classList.toggle('dark', !atEnd && bounds.top <= edge + 1 && bounds.bottom > edge + 1);
+  links.forEach(link => {
+    if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function requestNavUpdate() {
+  if (!scheduled) requestAnimationFrame(updateNav);
+  scheduled = true;
+}
+window.addEventListener('scroll', requestNavUpdate, {passive: true});
+window.addEventListener('resize', requestNavUpdate);
+window.addEventListener('pageshow', requestNavUpdate);
+window.addEventListener('load', () => {
+  updateNav();
+  document.documentElement.classList.add('loaded');
+});
+updateNav();
 
 // This copy keeps the chart functional when opened directly from a local disk.
 const arms = [{"name":"关键词","p95":1158.7,"recall20":0.672619,"before5":0.529762,"after5":0.654762,"rr5":0.779762},{"name":"向量","p95":1166,"recall20":0.744048,"before5":0.639881,"after5":0.675595,"rr5":0.769048},{"name":"混合 RRF","p95":1267.9,"recall20":0.723214,"before5":0.610119,"after5":0.675595,"rr5":0.791667},{"name":"混合 RRF + 条款","p95":1334.5,"recall20":1,"before5":0.982143,"after5":1,"rr5":0.904762}];

@@ -7,8 +7,8 @@
   <meta name="description" content="忘忧的 AI 应用开发作品集。通过忘忧知策，演示财税 RAG 的检索、引用、拒答与评测。">
   <meta name="theme-color" content="#f3f8f6">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=trace-1">
+  <script defer src="site.js?v=trace-1"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳过导航</a>
@@ -16,13 +16,23 @@
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v14m-6-6 6 6 6-6M4 20h16"/></symbol>
     <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="quote" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v10q0 2-2 2H9l-6 4V6q0-2 1-2ZM8 9h9m-9 4h5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="warning" viewBox="0 0 24 24"><path d="M12 5v9m0 4v.4"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
   </svg>
-  <div class="sky">
-    <header class="wrap">
+  <header class="masthead">
+    <div class="wrap">
       <a class="brand" href="#top"><img alt="" src="assets/mark.svg" width="34" height="34">wangyou<span>.asia</span></a>
       <nav aria-label="主导航"><a href="#project">项目展示</a><a href="#case">技术复盘</a><a href="#data">评测数据</a></nav>
-      <a class="download" href="assets/wangyou-zhice.pdf" download="忘忧知策-项目简介.pdf"><svg><use href="#down"/></svg>项目简介<span> PDF</span></a>
-    </header>
+      <div class="head-actions">
+        <a class="download" aria-label="下载项目简介 PDF" title="下载项目简介 PDF" href="assets/wangyou-zhice.pdf" download="忘忧知策-项目简介.pdf"><svg><use href="#down"/></svg>项目简介<span> PDF</span></a>
+        <a class="try" href="qa/">体验问答<svg><use href="#out"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <div class="sky">
     <main id="main" class="wrap hero">
       <div class="intro">
         <div class="direction"><i></i>AI 应用开发<span> / </span>RAG</div>
@@ -71,35 +81,139 @@
       <li><b>选择回答方式</b><p>一般问答走 DeepSeek，支持的印花税计算走本地规则。依据不足时拒答或追问。</p></li>
     </ol>
   </section>
-  <section id="case" class="case block" aria-labelledby="case-title">
+  <section id="case" class="case" data-round="0" aria-labelledby="case-title">
     <div class="wrap">
-      <div class="eyebrow">技术复盘 · 文书式完税证明</div>
-      <h2 id="case-title">两条依据都搜到了，<br>为什么只答对一半？</h2>
-      <div class="split">
-        <div>
-          <p class="challenge">“上海电子税务局开文书式完税证明，可以按缴款时间查吗？开完如何下载 PDF？”</p>
-          <p>这是一道模拟业务题。首测时，查询条件和下载步骤都进了重排前五。问题出在下一步，组装给模型的上下文时，系统丢掉了查询条件。</p>
-          <a class="secondary" target="_blank" rel="noopener noreferrer" href="https://shanghai.chinatax.gov.cn/zcfw/rdwd/202408/t473011.html">核对上海税务指南<svg><use href="#go"/></svg></a>
+      <div class="case-hero">
+        <div class="case-copy">
+          <div class="eyebrow">技术复盘 <span></span> <b>RAG</b> 文书式完税证明</div>
+          <h2 id="case-title">两条依据都找到了，<br>为什么只答对<em>一半<svg aria-hidden="true" viewBox="0 0 110 12" preserveAspectRatio="none"><path d="M2 9Q42 -2 108 5Q105 8 100 7Q49 4 2 12Z"/></svg></em>？</h2>
+          <p class="challenge">上海电子税务局开文书式完税证明，<br>可以按缴款时间查吗？开完如何下载 PDF？</p>
+          <div class="case-links">
+            <a class="ask" href="qa/#/qa?draft=上海电子税务局开文书式完税证明，可以按缴款时间查吗？开完如何下载%20PDF？"><svg><use href="#quote"/></svg>用这道题试试</a>
+            <a class="guide" target="_blank" rel="noopener noreferrer" href="https://shanghai.chinatax.gov.cn/zcfw/rdwd/202408/t473011.html">上海税务原文<svg><use href="#out"/></svg></a>
+          </div>
         </div>
-        <div class="replay">
-          <div class="stage-tabs" role="group" aria-label="选择复测阶段">
-            <button aria-pressed="true" data-step="0">首次测试</button>
-            <button aria-pressed="false" data-step="1">补回步骤</button>
-            <button aria-pressed="false" data-step="2">补回标题</button>
+        <figure class="evidence" aria-label="本轮两条关键依据的回答情况">
+          <svg class="prism" viewBox="0 0 560 334" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pane" x1="0" x2=".83" y1=".2" y2=".8">
+                <stop stop-color="#8efbea" stop-opacity=".5"/><stop offset=".25" stop-color="#32c4a9" stop-opacity=".23"/>
+                <stop offset=".65" stop-color="#159c8d" stop-opacity=".38"/><stop offset="1" stop-color="#69f6d8" stop-opacity=".6"/>
+              </linearGradient>
+              <linearGradient id="paper-top" x1="0" x2=".85" y1="0" y2="1">
+                <stop stop-color="#ccfff2" stop-opacity=".92"/><stop offset=".24" stop-color="#70ead5" stop-opacity=".79"/>
+                <stop offset=".49" stop-color="#259e93" stop-opacity=".92"/><stop offset="1" stop-color="#124c4a" stop-opacity=".95"/>
+              </linearGradient>
+              <linearGradient id="glass-edge">
+                <stop stop-color="#bbfff3"/><stop offset=".018" stop-color="#35c5b0"/><stop offset=".11" stop-color="#53e4c3" stop-opacity=".5"/>
+                <stop offset=".33" stop-color="#188172" stop-opacity=".63"/><stop offset=".53" stop-color="#6ffcd6"/>
+                <stop offset=".576" stop-color="#cefff4"/><stop offset=".6" stop-color="#5fd3b2"/><stop offset=".75" stop-color="#24af9f" stop-opacity=".41"/>
+                <stop offset=".97" stop-color="#39b39c"/><stop offset="1" stop-color="#b5ffee"/>
+              </linearGradient>
+              <linearGradient id="shine" x2=".45" y2="1">
+                <stop stop-color="#ecfff7"/><stop offset=".45" stop-color="#a3fdec" stop-opacity=".52"/><stop offset="1" stop-color="#adffe4"/>
+              </linearGradient>
+              <radialGradient id="aura"><stop stop-color="#64ffe1" stop-opacity=".55"/><stop offset="1" stop-color="#0fe6b9" stop-opacity="0"/></radialGradient>
+              <pattern id="mesh" width="60" height="30" patternUnits="userSpaceOnUse">
+                <path d="M0 0 60 30M0 30 60 0" stroke="#70e7ca" opacity=".26" stroke-width=".7"/>
+              </pattern>
+              <radialGradient id="fade"><stop stop-color="white"/><stop offset=".56" stop-color="white" stop-opacity=".85"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+              <mask id="halo"><ellipse cx="287" cy="196" rx="355" ry="200" fill="url(#fade)"/></mask>
+              <filter id="glow" x="-.6" y="-.6" width="2.2" height="2.2"><feGaussianBlur stdDeviation="5"/></filter>
+              <rect id="slab" width="200" height="175" rx="11" transform="matrix(.93 .414 -.79 .53 254 20)"/>
+              <g id="layer">
+                <use href="#slab" transform="translate(0 8)" fill="#063c38" fill-opacity=".87" stroke="url(#glass-edge)" stroke-width="2"/>
+                <path d="M121 112Q116 116 122 119L292 195Q302 199 310 193L435 110Q438 108 436 105V115Q437 117 433 120L311 201Q302 207 292 203L122 127Q117 125 119 119Z" fill="url(#glass-edge)"/>
+                <use href="#slab" fill="url(#pane)" stroke="url(#shine)" stroke-width="1.6"/>
+              </g>
+              <g id="spark"><path d="M0-5V5M-5 0H5" stroke="#b2fff1" stroke-width="1.1"/></g>
+            </defs>
+            <ellipse cx="288" cy="198" rx="250" ry="145" fill="url(#aura)" opacity=".4"/>
+            <path d="M-60 -10H642V380H-60Z" fill="url(#mesh)" mask="url(#halo)"/>
+            <g opacity=".56">
+              <use href="#spark" x="60" y="210"/><use href="#spark" x="450" y="45"/><use href="#spark" x="180" y="270"/><use href="#spark" x="510" y="165"/>
+              <path d="M56 174 267 30 501 135V184L294 323 56 217Z" stroke="#83e8ce" stroke-width=".7" stroke-dasharray="2 6" opacity=".6"/>
+            </g>
+            <g class="sheets">
+              <use href="#slab" transform="translate(0 116)" fill="url(#aura)" stroke="#5df2bb" opacity=".47" stroke-dasharray="3 6"/>
+              <use href="#slab" transform="translate(0 98)" fill="#071d1b" stroke="#36f8bc" stroke-width="7" filter="url(#glow)" opacity=".5"/>
+              <use href="#layer" y="92"/>
+              <use href="#slab" transform="translate(0 78)" fill="none" stroke="#99ffd8" opacity=".46" stroke-dasharray="3 5"/>
+              <use href="#layer" y="46"/>
+              <g stroke="#a5fff0" opacity=".49" stroke-width=".8" stroke-dasharray="3 4">
+                <path d="M119 94V236M436 86V226M302 178V312"/>
+              </g>
+              <g transform="matrix(.93 .414 -.79 .53 254 66)">
+                <path d="M15 20H185V156H15Z" stroke="#7ffedc" opacity=".65" stroke-width="1.2"/>
+                <path d="M23 136H177" stroke="#93ffe5" stroke-width="8" opacity=".62"/>
+              </g>
+              <use href="#slab" transform="translate(0 10)" fill="#156056" stroke="#94ffdd" stroke-width="4" filter="url(#glow)" opacity=".43"/>
+              <use href="#layer"/>
+              <use href="#slab" fill="url(#paper-top)" stroke="url(#shine)" stroke-width="2.2"/>
+              <g transform="matrix(.93 .414 -.79 .53 254 20)">
+                <rect x="5" y="5" width="190" height="165" rx="8" stroke="#e2fff9" stroke-width=".8" opacity=".56"/>
+                <path d="M18 19H40L50 29V50H18ZM40 19V30H50M25 35H42M25 41H36" stroke="#f0fffb" stroke-width="2.7"/>
+                <path d="M64 26H147" stroke="#f2fffb" stroke-width="8"/>
+                <path d="M64 42H119M127 42H157" stroke="#dffff9" stroke-width="4" opacity=".84"/>
+                <path d="M20 66H180M20 81H95M104 81H158" stroke="#d6fff8" stroke-width="5.5" opacity=".77"/>
+                <g class="fragment query-text">
+                  <rect x="14" y="94" width="172" height="24" rx="4" opacity=".8" filter="url(#glow)"/>
+                  <rect x="14" y="94" width="172" height="24" rx="4" fill-opacity=".32" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M22 106H62M71 106H154" stroke="currentColor" stroke-width="6"/>
+                </g>
+                <g class="fragment">
+                  <rect x="14" y="128" width="145" height="24" rx="4" opacity=".65" filter="url(#glow)"/>
+                  <rect x="14" y="128" width="145" height="24" rx="4" fill-opacity=".26" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M22 140H92M102 140H138" stroke="currentColor" stroke-width="6"/>
+                </g>
+              </g>
+            </g>
+            <g class="pointer query-text">
+              <path d="M184 83 151 49H110"/>
+              <circle cx="184" cy="83" r="10"/><circle cx="184" cy="83" r="4"/>
+            </g>
+            <g class="pointer">
+              <path d="M290 159 364 192V233L390 259H440"/>
+              <circle cx="290" cy="159" r="10"/><circle cx="290" cy="159" r="4"/>
+            </g>
+          </svg>
+          <div class="tag lookup"><i><svg><use id="lookup-icon" href="#warning"/></svg></i><span>查询条件<strong id="lookup-result">未传入模型</strong></span></div>
+          <div class="tag pdf"><i><svg><use href="#check"/></svg></i><span>PDF 下载<strong>回答正确</strong></span></div>
+        </figure>
+      </div>
+      <div class="replay">
+        <div class="stage-tabs" role="group" aria-label="切换三轮测试，查看同一道题的变化">
+          <button aria-pressed="true" data-step="0" aria-controls="report"><b>01</b>首次测试</button>
+          <button aria-pressed="false" data-step="1" aria-controls="report"><b>02</b>补回步骤</button>
+          <button aria-pressed="false" data-step="2" aria-controls="report"><b>03</b>补回标题</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true" id="report">
+          <div class="finding">
+            <div class="judgment"><h3 id="stageTitle">下载答对了，查询条件漏了</h3><span id="verdict">部分通过</span></div>
+            <p id="detail">重排后，下载步骤排第 2，查询步骤排第 5。组装上下文时，系统漏掉了查询步骤，模型只答出了下载方法。</p>
           </div>
-          <div aria-live="polite" class="report">
-            <span id="verdict" class="partial">部分通过</span>
-            <h3 id="stageTitle">下载答对了，查询条件漏了</h3>
-            <p id="detail">模型只看到了下载步骤。它给出了 PDF 下载入口，却说无法确认能否按缴款时间查询。</p>
-            <dl>
-              <div><dt>正文引用的关键依据</dt><dd id="cited">1 / 2</dd></div>
-              <div><dt>同批复核通过题数</dt><dd id="passed">17 / 18</dd></div>
-            </dl>
-          </div>
-          <small>2026.12.14 · V3 历史评测摘要，含 4 道拒答题</small>
+          <dl class="scores">
+            <div><dt>引用关键依据</dt><dd><strong id="cited">1</strong> / 2</dd></div>
+            <div><dt>同批通过题数</dt><dd><strong id="passed">17</strong> / 18</dd></div>
+          </dl>
         </div>
       </div>
+      <div class="record">
+        <small>2026.12.14 <span>·</span> 本地回归测试 V3 / T12 <span>·</span> 18 道已知题，含 4 道拒答题</small>
+        <button id="compare" aria-haspopup="dialog">对比三轮回答<svg><use href="#go"/></svg></button>
+      </div>
     </div>
+    <dialog id="answers" aria-labelledby="answers-title">
+      <form method="dialog"><button aria-label="关闭对比" autofocus><svg><use href="#close-icon"/></svg></button></form>
+      <div class="eyebrow">本地评测记录 · V3 / T12</div>
+      <h3 id="answers-title">模型如何回答“按缴款时间查”？</h3>
+      <p>三轮都答对了 PDF 下载。下面摘录 DeepSeek 对查询条件的判断，重点看第二轮的理由。</p>
+      <div class="excerpt"><b>01　首次测试</b><blockquote>检索内容未涉及文书式完税证明的查询条件（如缴款时间、税款所属期等），无法确认是否支持按缴款时间查询。</blockquote></div>
+      <div class="excerpt"><b>02　补回步骤</b><blockquote>该条未限定适用于文书式，因此不能据此确认文书式可按缴款时间查询。</blockquote></div>
+      <div class="excerpt"><b>03　补回标题</b><blockquote>可以。上海电子税务局开具文书式完税证明时，查询方式可选“缴（退）款时间”；开具完成后可点击【完税证明下载（PDF格式）】下载 PDF。</blockquote></div>
+      <div class="dialog-note">以上为本地历史回答节选。在线体验使用不同的模型，回答可能有差异。</div>
+      <a class="secondary" href="qa/#/dashboard">查看评测工作台<svg><use href="#go"/></svg></a>
+    </dialog>
   </section>
 
   <section id="data" class="wrap block data" aria-labelledby="results">
@@ -124,6 +238,6 @@
     <a href="assets/metrics.json" class="secondary" download="wangyou-retrieval.json">下载检索对照数据<svg><use href="#down"/></svg></a>
   </section>
   <footer><div class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">wangyou<span>.asia</span></a><a href="#top">返回顶部 ↑</a></div></footer>
-  <dialog aria-label="项目截图"><button id="close" aria-label="关闭截图">×</button><img alt="" id="full"></dialog>
+  <dialog id="viewer" aria-label="项目截图"><button id="close" aria-label="关闭截图">×</button><img alt="" id="full"></dialog>
 </body>
 </html>
