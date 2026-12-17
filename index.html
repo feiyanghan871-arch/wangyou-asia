@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>忘忧 · AI 应用开发作品集 | wangyou.asia</title>
-  <meta name="description" content="忘忧的 AI 应用开发作品集。通过忘忧知策，演示财税 RAG 的检索、引用、拒答与评测。">
+  <title>忘忧 · AI 应用与 Agent 开发 | 财税 RAG 作品</title>
+  <meta name="description" content="忘忧的 AI 应用与 Agent 开发作品。改一个合同数字，看系统何时拒算。可运行 Python 示例、逐题复算检索指标，或在线体验忘忧知策。">
   <meta name="theme-color" content="#f3f8f6">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=trace-1">
-  <script defer src="site.js?v=trace-1"></script>
+  <link rel="stylesheet" href="style.css?v=portfolio-2">
+  <script defer src="demo/runner.js?v=portfolio-2"></script>
+  <script defer src="site.js?v=portfolio-2"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳过导航</a>
@@ -21,43 +22,115 @@
     <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
     <symbol id="warning" viewBox="0 0 24 24"><path d="M12 5v9m0 4v.4"/></symbol>
     <symbol id="close-icon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="code-icon" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="file-icon" viewBox="0 0 24 24"><path d="M6 2h8l5 5v14H5V2Zm8 0v6h5M8 12h8m-8 4h5"/></symbol>
+    <symbol id="edit-icon" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1 1-6ZM13 6l5 5"/></symbol>
   </svg>
   <header class="masthead">
     <div class="wrap">
       <a class="brand" href="#top"><img alt="" src="assets/mark.svg" width="34" height="34">wangyou<span>.asia</span></a>
-      <nav aria-label="主导航"><a href="#project">项目展示</a><a href="#case">技术复盘</a><a href="#data">评测数据</a></nav>
+      <nav aria-label="主导航"><a href="#case">现场演示</a><a href="#project">工程实现</a><a href="#data">评测结果</a><a href="#debug">故障复盘</a></nav>
       <div class="head-actions">
-        <a class="download" aria-label="下载项目简介 PDF" title="下载项目简介 PDF" href="assets/wangyou-zhice.pdf" download="忘忧知策-项目简介.pdf"><svg><use href="#down"/></svg>项目简介<span> PDF</span></a>
-        <a class="try" href="qa/">体验问答<svg><use href="#out"/></svg></a>
+        <a class="download" aria-label="下载项目简介 PDF" title="下载项目简介 PDF" href="assets/wangyou-zhice.pdf?v=portfolio-2" download="忘忧知策-项目简介.pdf"><svg><use href="#down"/></svg>项目简介<span> PDF</span></a>
+        <a class="try" href="qa/">在线问答<svg><use href="#out"/></svg></a>
       </div>
     </div>
   </header>
-  <div class="sky">
-    <main id="main" class="wrap hero">
-      <div class="intro">
-        <div class="direction"><i></i>AI 应用开发<span> / </span>RAG</div>
-        <h1>你好，我是<span>忘忧</span><em>。</em></h1>
-        <p>我在做一款财税知识库。<br>点一下 AI 回答里的编号，就能核对政策原文。<br class="wide">如果依据不足，系统会告诉你还缺什么。</p>
-        <div class="cta">
-          <a class="primary" href="qa/">体验在线问答<svg><use href="#go"/></svg></a>
-          <a class="secondary" href="#project">看项目与复盘<svg><use href="#go"/></svg></a>
+  <main id="main">
+  <section class="studio" id="case" aria-labelledby="thesis">
+    <div class="wrap desk">
+      <div class="identity">
+        <div class="who"><span>忘忧</span><i></i>求职方向　AI 应用开发 / Agent 开发</div>
+        <h1 id="thesis">合同差一元，<br><em>AI 还会照算吗？</em></h1>
+        <p><strong>忘忧知策</strong> 是我的财税问答项目。我在已有 RAG 框架上改造了检索和拒答逻辑。试着改动合同总价，看看程序会在哪一步停下。</p>
+        <div class="profile-actions">
+          <a href="qa/" class="primary"><svg><use href="#quote"/></svg>试用知识库</a>
+          <a class="secondary" href="https://github.com/feiyanghan871-arch/wangyou-asia/tree/main/agent" target="_blank" rel="noopener noreferrer"><svg><use href="#code-icon"/></svg>看 Agent 源码<svg><use href="#out"/></svg></a>
+        </div>
+        <div class="tools">Python <span>·</span> FastAPI <span>·</span> BGE <span>·</span> Vue 3 <span>·</span> DeepSeek</div>
+      </div>
+      <div class="desk-demo" id="sandbox">
+        <div class="demo-top"><h2><svg><use href="#file-icon"/></svg>设备买卖合同</h2><span><i></i>浏览器规则试算</span></div>
+        <div class="switches" role="group" aria-label="切换合同条件">
+          <button data-contract="valid" aria-pressed="true">金额相符</button>
+          <button data-contract="conflict" aria-pressed="false">总价多 1 元</button>
+          <button data-contract="unknown" aria-pressed="false">缺少明细</button>
+        </div>
+        <div class="ledger">
+          <div class="contract-title"><b>两家公司买卖设备</b><span>双方均涉及全额，无减免</span></div>
+          <div class="amounts">
+            <div>不含税价款<strong id="net">500,000</strong></div>
+            <b>+</b>
+            <div>单列增值税<strong id="vat">65,000</strong></div>
+            <b id="relation">=</b>
+            <div class="total"><label for="gross">合同总价（元）<svg><use href="#edit-icon"/></svg></label><input aria-label="合同总价，单位元" inputmode="numeric" id="gross" value="565,000" autocomplete="off" maxlength="12" spellcheck="false"></div>
+          </div>
+          <div class="outcome" aria-live="polite" aria-atomic="true">
+            <div><span id="outLabel">每家公司应缴印花税</span><strong id="outValue">校验中…</strong></div>
+            <div class="why"><b id="state"></b><span id="formula">正在核对三条依据</span></div>
+          </div>
+        </div>
+        <div class="buttons">
+          <button id="sources-btn" aria-haspopup="dialog">查看依据与步骤<svg><use href="#go"/></svg></button>
+          <a id="forward" href="qa/">带入问答<svg><use href="#out"/></svg></a>
+        </div>
+        <noscript>试算需要启用 JavaScript，也可下载上方项目简介。</noscript>
+      </div>
+    </div>
+    <aside class="wrap proofline" aria-label="本地检索对照结论">
+      <a href="#data"><span>检索证据覆盖率 @5</span><strong>67.6% <i>→</i> 100%</strong></a>
+      <a href="#data"><span>检索耗时变化 P95</span><strong>+66.6 <small>ms</small></strong></a>
+      <div>同一组 28 道已知可答题，混合检索加入条款规则后，14 题找到的依据更全。仅测检索，未测新题回答准确率。</div>
+      <a class="secondary" href="#data">查看对照实验<svg><use href="#go"/></svg></a>
+    </aside>
+  </section>
+  <dialog id="receipt" aria-labelledby="receipt-title">
+    <form method="dialog"><button aria-label="关闭依据" autofocus><svg><use href="#close-icon"/></svg></button></form>
+    <div class="eyebrow">现场演示 · 浏览器执行</div>
+    <h3 id="receipt-title">这笔税是怎么算的？</h3>
+    <p id="explain"></p>
+    <div id="clauses"></div>
+    <div class="dialog-note">仅演示这组虚构的企业间动产买卖条件。正式办理前请核对适用政策和合同。</div>
+    <a id="send-demo" class="secondary" href="qa/">把题目带到问答页<svg><use href="#go"/></svg></a>
+  </dialog>
+
+  <section id="project" class="wrap engineering" aria-labelledby="project-name">
+    <div id="pipeline" class="eyebrow">忘忧知策 · 工程实现</div>
+    <h2 id="project-name">我改了哪些环节？</h2>
+    <div class="engineering-grid">
+      <div class="code-notes">
+        <article>
+          <h3>让检索保留关键条款</h3>
+          <p>本地版用 BM25 和 BGE 双路检索，按排名融合后重排。我按业务条件补回缺失条款，把所属小节标题和步骤放在一起。</p>
+          <a class="secondary" href="#debug">看一次漏答怎么修<svg><use href="#go"/></svg></a>
+        </article>
+        <article>
+          <h3>让程序检查模型的工具调用</h3>
+          <p>我把合同核验做成独立的 Python Agent 示例。模型只能选择工具和查询主题，金额取自只读输入。试试“模型跳步”，看程序如何拦截提前计算。</p>
+          <a class="secondary" href="https://github.com/feiyanghan871-arch/wangyou-asia/blob/main/agent/test_agent.py" target="_blank" rel="noopener noreferrer">看异常调用测试<svg><use href="#out"/></svg></a>
+        </article>
+        <article>
+          <h3>云端不可用时保留原文</h3>
+          <p>公开版在云端做检索、重排和生成。模型超时或限流时，浏览器仍可查询 22 份公开资料的节选。首页试算全程走本地规则。</p>
+          <button class="secondary" id="screens" aria-expanded="false" aria-controls="shots">展开项目截图<svg><use href="#go"/></svg></button>
+        </article>
+      </div>
+      <div class="trace-col">
+        <div class="terminal">
+          <div class="terminal-head"><svg><use href="#code-icon"/></svg><strong>agent.py</strong><span>离线执行记录</span></div>
+          <div class="trace-choices" role="group" aria-label="查看不同合同下的 Python 执行记录">
+            <button data-run="valid" aria-pressed="true">正常</button><button data-run="conflict" aria-pressed="false">金额冲突</button><button data-run="unknown" aria-pressed="false">明细缺失</button><button data-run="skip" aria-pressed="false">模型跳步</button>
+          </div>
+          <div id="trace-run" aria-live="polite"><code id="trace-cmd"></code><div id="steps"></div><div id="output"></div></div>
+          <small>离线模式模拟模型选工具，校验、检索、计算均由 Python 执行。可在本机选择接入 DeepSeek。</small>
+        </div>
+        <div class="runner-links">
+          <a href="assets/wangyou-examples.zip" download class="secondary"><svg><use href="#down"/></svg>下载 Python 示例</a>
+          <a href="https://github.com/feiyanghan871-arch/wangyou-asia/tree/main/agent" class="secondary" target="_blank" rel="noopener noreferrer">运行说明<svg><use href="#out"/></svg></a>
         </div>
       </div>
-      <div class="illustration"><img src="assets/lily.svg" width="640" height="518" fetchpriority="high" alt="橙色萱草，别名忘忧草"></div>
-    </main>
-  </div>
-
-  <section id="project" class="wrap block project" aria-labelledby="project-name">
-    <div class="project-intro">
-      <div class="eyebrow">代表项目</div>
-      <h2 id="project-name"><img src="assets/project.svg" alt="" width="39" height="39">忘忧知策</h2>
-      <h3>财税政策检索与问答</h3>
-      <p>面向上海办税场景。我在已有的多租户框架上改造了条款检索、引用核对和证据不足时的拒答逻辑。</p>
-      <p>公开版支持多轮追问。可以切换关键词、向量与混合检索，展开检索过程，点编号核对条款。云端用 BGE 重排和 GLM 生成回答，模型不可用时仍能在浏览器查原文。</p>
-      <div class="stack" aria-label="本地完整版技术栈">本地版 · Vue 3 · FastAPI · ONNX · DeepSeek</div>
-      <a class="secondary" href="qa/#/dashboard">打开评测工作台<svg><use href="#go"/></svg></a>
     </div>
-    <figure class="gallery">
+    <figure hidden class="gallery" id="shots">
       <div class="gallery-tabs" role="group" aria-label="切换项目截图">
         <button aria-pressed="true" data-image="assistant">问答首页</button>
         <button aria-pressed="false" data-image="sources">原文引用</button>
@@ -66,26 +139,42 @@
         <button aria-pressed="false" data-image="mobile">手机端</button>
       </div>
       <a id="enlarge" class="shot" href="assets/wy-assistant.png" aria-label="放大当前截图">
-        <img id="preview" src="assets/wy-assistant.png" alt="问答界面，可切换智能问答与查原文" width="1440" height="900">
+        <img id="preview" loading="lazy" src="assets/wy-assistant.png" alt="问答界面，可切换智能问答与查原文" width="1440" height="900">
         <span><svg><use href="#zoom"/></svg></span>
       </a>
       <figcaption><span id="caption" aria-live="polite">智能问答与查原文共用一个输入框</span><small>实测截图 · 点击放大</small></figcaption>
     </figure>
   </section>
-  <section id="pipeline" class="wrap pipeline" aria-label="处理流程">
-    <h2>本地版如何回答一个问题？</h2>
-    <ol>
-      <li><b>确定范围</b><p>检查资料访问权限，结合本轮问题和同一范围内的对话补全条件。</p></li>
-      <li><b>找到条款</b><p>融合关键词和向量排名，按业务条件补充文号、条款与操作步骤。</p></li>
-      <li><b>保留上下文</b><p>本地 BGE 重排，补回小节标题，校验适用期间、数值和地区。</p></li>
-      <li><b>选择回答方式</b><p>一般问答走 DeepSeek，支持的印花税计算走本地规则。依据不足时拒答或追问。</p></li>
-    </ol>
+  <section id="data" class="wrap block data" aria-labelledby="results">
+    <div class="eyebrow">评测数据 · 本机记录</div>
+    <h2 id="results">多花 67 毫秒，找回了什么？</h2>
+    <p>同一批 28 道已知题，逐题比较纯混合检索和加入条款规则的结果。14 题的前五条结果覆盖了更多标注依据，14 题持平。检索 P95 从 1,267.9 增至 1,334.5 毫秒。</p>
+    <div class="chart" role="group" aria-label="切换检索指标">
+      <div class="metric-tabs">
+        <button data-metric="after5" aria-pressed="true">证据覆盖率 @5</button>
+        <button data-metric="rr5" aria-pressed="false">MRR @5</button>
+        <button data-metric="p95" aria-pressed="false">检索 P95</button>
+      </div>
+      <div class="bars" aria-live="polite">
+        <div><span>关键词</span><i><b></b></i><strong>65.5%</strong></div>
+        <div><span>向量</span><i><b></b></i><strong>67.6%</strong></div>
+        <div><span>混合 RRF</span><i><b></b></i><strong>67.6%</strong></div>
+        <div><span>混合 RRF + 条款</span><i><b></b></i><strong>100.0%</strong></div>
+        <p id="metricText">先算每题前五条命中了多少比例的标注依据，再按题取平均。题目已参与调优，100% 只表示该组检索覆盖完整。</p>
+      </div>
+    </div>
+    <div class="experiment-links">
+      <a href="https://github.com/feiyanghan871-arch/wangyou-asia/tree/main/repro" target="_blank" rel="noopener noreferrer" class="secondary">用 Python 复算 112 条记录<svg><use href="#out"/></svg></a>
+      <a href="qa/#/dashboard" class="secondary">逐题核对<svg><use href="#go"/></svg></a>
+      <a href="assets/metrics.json" class="secondary" download="wangyou-retrieval.json">下载汇总数据<svg><use href="#down"/></svg></a>
+    </div>
+    <p class="note">2026.12.14 · 本地检索对照。22 份资料，每组 28 次，未计生成时间。次日另测生成前的上下文与拒答，28 题依据完整，8 题按预期拒答。</p>
   </section>
-  <section id="case" class="case" data-round="0" aria-labelledby="case-title">
+  <section id="debug" class="case" data-round="0" aria-labelledby="case-title">
     <div class="wrap">
       <div class="case-hero">
         <div class="case-copy">
-          <div class="eyebrow">技术复盘 <span></span> <b>RAG</b> 文书式完税证明</div>
+          <div class="eyebrow">故障复盘 <span></span> <b>RAG</b> 文书式完税证明</div>
           <h2 id="case-title">两条依据都找到了，<br>为什么只答对<em>一半<svg aria-hidden="true" viewBox="0 0 110 12" preserveAspectRatio="none"><path d="M2 9Q42 -2 108 5Q105 8 100 7Q49 4 2 12Z"/></svg></em>？</h2>
           <p class="challenge">上海电子税务局开文书式完税证明，<br>可以按缴款时间查吗？开完如何下载 PDF？</p>
           <div class="case-links">
@@ -216,28 +305,8 @@
     </dialog>
   </section>
 
-  <section id="data" class="wrap block data" aria-labelledby="results">
-    <div class="eyebrow">评测数据 · 本机记录</div>
-    <h2 id="results">条款规则带来了多少提升？</h2>
-    <p>用 22 份公开资料和同一组 28 道已知可答题，对照四种检索方案。每题计算重排后前五条结果覆盖了多少标注依据，再取平均。</p>
-    <div class="chart" role="group" aria-label="切换检索指标">
-      <div class="metric-tabs">
-        <button data-metric="after5" aria-pressed="true">证据覆盖率 @5</button>
-        <button data-metric="rr5" aria-pressed="false">MRR @5</button>
-        <button data-metric="p95" aria-pressed="false">检索 P95</button>
-      </div>
-      <div class="bars" aria-live="polite">
-        <div><span>关键词</span><i><b></b></i><strong>65.5%</strong></div>
-        <div><span>向量</span><i><b></b></i><strong>67.6%</strong></div>
-        <div><span>混合 RRF</span><i><b></b></i><strong>67.6%</strong></div>
-        <div><span>混合 RRF + 条款</span><i><b></b></i><strong>100.0%</strong></div>
-        <p id="metricText">加入条款规则后，覆盖率从 67.6% 提升到 100%。这些题已参与优化，结果不能代表新问题的回答准确率。</p>
-      </div>
-    </div>
-    <p class="note">2026.12.14　四组各运行 28 次，只测检索。次日另做 36 题回归，28 题上下文完整、8 题按预期拒答。9 轮对话测试中，4 轮由 DeepSeek 回答，5 轮拒答或要求补充信息。</p>
-    <a href="assets/metrics.json" class="secondary" download="wangyou-retrieval.json">下载检索对照数据<svg><use href="#down"/></svg></a>
-  </section>
-  <footer><div class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">wangyou<span>.asia</span></a><a href="#top">返回顶部 ↑</a></div></footer>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">wangyou<span>.asia</span></a><a href="https://github.com/feiyanghan871-arch/wangyou-asia" target="_blank" rel="noopener noreferrer">GitHub · 公开代码 ↗</a><a href="#top">返回顶部 ↑</a></div></footer>
   <dialog id="viewer" aria-label="项目截图"><button id="close" aria-label="关闭截图">×</button><img alt="" id="full"></dialog>
 </body>
 </html>

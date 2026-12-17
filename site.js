@@ -7,6 +7,13 @@ function bindToggle(key, callback) {
     callback(button.dataset[key]);
   }));
 }
+byId('screens').addEventListener('click', event => {
+  const gallery = byId('shots');
+  gallery.hidden = !gallery.hidden;
+  event.currentTarget.setAttribute('aria-expanded', String(!gallery.hidden));
+  event.currentTarget.firstChild.nodeValue = gallery.hidden ? '展开项目截图' : '收起项目截图';
+  if (!gallery.hidden) gallery.scrollIntoView({block: 'nearest'});
+});
 const images = {
   assistant: '智能问答与查原文共用一个输入框',
   trace: '计算依据和检索耗时按轮次展示',
@@ -50,7 +57,7 @@ const stages = [
 ];
 bindToggle('step', key => {
   const {title, detail, lookup, cited, passed} = stages[Number(key)];
-  byId('case').dataset.round = key;
+  byId('debug').dataset.round = key;
   byId('lookup-result').textContent = lookup;
   byId('lookup-icon').setAttribute('href', passed === 18 ? '#check' : '#warning');
   byId('stageTitle').textContent = title;
@@ -82,9 +89,9 @@ function updateNav() {
   scheduled = false;
   const edge = header.offsetHeight;
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  const current = atEnd ? byId('data') : sections.filter(section => section.getBoundingClientRect().top <= edge + 65).pop();
-  const bounds = byId('case').getBoundingClientRect();
-  header.classList.toggle('dark', !atEnd && bounds.top <= edge + 1 && bounds.bottom > edge + 1);
+  const current = atEnd ? byId('debug') : sections.filter(section => section.getBoundingClientRect().top <= edge + 65).pop();
+  const bounds = byId('debug').getBoundingClientRect();
+  header.classList.toggle('dark', (atEnd || bounds.top <= edge + 1) && bounds.bottom > edge + 1);
   links.forEach(link => {
     if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
