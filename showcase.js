@@ -2,6 +2,7 @@
 const tabs = document.querySelectorAll('[data-view]');
 const preview = document.querySelector('.preview');
 const screenImage = document.getElementById('screen');
+const note = document.querySelector('figcaption span');
 const dialog = document.querySelector('dialog');
 const full = document.getElementById('full');
 
@@ -12,6 +13,7 @@ for (const tab of tabs) {
     preview.href = src;
     screenImage.src = src;
     screenImage.alt = tab.textContent;
+    note.textContent = tab.dataset.note;
     preview.setAttribute('aria-label', '放大' + screenImage.alt);
   });
 }

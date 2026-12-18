@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5faf8">
   <title>忘忧知策 · AI 财税知识库</title>
-  <meta name="description" content="忘忧知策是一款 AI 财税知识库。查询财税政策和上海办税流程，点击回答里的引用即可核对官方原文。">
+  <meta name="description" content="忘忧知策是一款基于检索增强生成（RAG）的财税问答助手。查询财税政策和上海办税流程，核对原文出处，了解混合检索、重排和回答校验的技术选型。">
   <link rel="icon" href="assets/project.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="showcase.css?v=1">
-  <script defer src="showcase.js?v=1"></script>
+  <link rel="stylesheet" href="showcase.css?v=2">
+  <script defer src="showcase.js?v=2"></script>
 </head>
 <body id="case">
   <header class="frame">
@@ -19,23 +19,50 @@
     <section class="hero" aria-labelledby="name">
       <div class="copy">
         <h1 id="name">AI 财税<span>问答助手</span></h1>
-        <p>查询财税政策和上海办税流程，<br class="small">点击引用即可核对官方原文。</p>
-        <a class="start" href="qa/">开始问答<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <p>忘忧知策采用检索增强生成（RAG），从 22 份官方资料中检索财税政策和上海办税指南，回答时附上原文出处。</p>
+        <div class="actions">
+          <a class="start" href="qa/">开始问答<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a class="jump" href="#tech">技术选型<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+        </div>
       </div>
       <img class="river" src="assets/river.svg" alt="" width="560" height="220">
     </section>
-    <figure aria-label="忘忧知策界面预览">
-      <div class="tabs" role="group" aria-label="切换界面预览">
-        <button type="button" aria-pressed="true" data-view="trace">问答示例</button>
-        <button type="button" aria-pressed="false" data-view="sources">原文引用</button>
-        <button type="button" aria-pressed="false" data-view="assistant">提问界面</button>
+    <section id="tech" class="project" aria-labelledby="stack">
+      <div class="tech">
+        <h2 id="stack">技术选型</h2>
+        <dl>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M3 9h18M9 10v9M6 6.5h.1"/></svg>问答界面</dt>
+            <dd>用 <strong>Vue 3</strong> 和 <strong>TypeScript</strong> 构建问答工作台。点击引用编号，侧栏就会打开对应原文，方便对照阅读。</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>混合检索与重排</dt>
+            <dd><strong>BM25</strong> 按文号查找文件，向量检索让日常说法也能匹配政策术语。<strong>RRF</strong> 合并两路排名，再由 <strong>BGE</strong> 按相关性重排条款。</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19A5 5 0 0 1 5 9.3a7 7 0 0 1 13.5 1 4.4 4.4 0 0 1-.5 8.7Z"/><path d="m9 13 2 2 4-4"/></svg>在线体验版</dt>
+            <dd>通过 <strong>Cloudflare Workers AI</strong> 调用 <strong>GLM-4.7-Flash</strong>。回答中的引用编号或数值未通过校验时，页面只展示原文。</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8m-4-4v4M7 8l2 2-2 2m5 0h4"/></svg>本地版</dt>
+            <dd><strong>ONNX Runtime</strong> 让向量和重排模型在 CPU 上运行。<strong>FastAPI</strong> 调用 <strong>DeepSeek API</strong>，通过 SSE 流式输出。</dd>
+          </div>
+        </dl>
+        <a class="more" href="details.html#project">查看技术演示与评测<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
-      <a class="preview" href="assets/wy-trace.png" aria-label="放大问答示例">
-        <img id="screen" src="assets/wy-trace.png" alt="问答示例" width="1440" height="900" fetchpriority="high">
-        <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span>
-      </a>
-      <figcaption>本地版界面预览</figcaption>
-    </figure>
+      <figure aria-label="忘忧知策界面预览">
+        <div class="tabs" role="group" aria-label="切换界面预览">
+          <button type="button" aria-pressed="true" data-view="trace" data-note="印花税试算时，程序先核对税基和税率的依据，再计算税额。">问答示例</button>
+          <button type="button" aria-pressed="false" data-view="sources" data-note="点开引用编号，核对回答所依据的《印花税法》原文。">原文引用</button>
+          <button type="button" aria-pressed="false" data-view="assistant" data-note="选择「查原文」，跳过模型生成，直接浏览条款。">提问界面</button>
+        </div>
+        <a class="preview" href="assets/wy-trace.png" aria-label="放大问答示例">
+          <img id="screen" src="assets/wy-trace.png" alt="问答示例" width="1440" height="900" fetchpriority="high">
+          <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span>
+        </a>
+        <figcaption>本地版预览<span aria-live="polite">印花税试算时，程序先核对税基和税率的依据，再计算税额。</span></figcaption>
+      </figure>
+    </section>
   </main>
   <dialog aria-label="放大预览">
     <form method="dialog"><button aria-label="关闭预览" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
