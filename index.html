@@ -3,154 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#041613">
+  <meta name="theme-color" content="#f5faf8">
   <title>忘忧知策 · AI 财税知识库</title>
-  <meta name="description" content="忘忧知策从 22 份官方资料中检索财税政策和上海办税指南。体验问答，对照官方原文，了解混合检索、重排和回答校验的技术选型。">
-  <link rel="icon" href="assets/leafbook.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/folio.webp" as="image">
-  <link rel="preload" href="assets/title-sc.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="showcase.css?v=folio1">
-  <script defer src="showcase.js?v=folio1"></script>
+  <meta name="description" content="忘忧知策是一款基于检索增强生成（RAG）的财税问答助手。查询财税政策和上海办税流程，核对原文出处，了解混合检索、重排和回答校验的技术选型。">
+  <link rel="icon" href="assets/project.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="showcase.css?v=2">
+  <script defer src="showcase.js?v=2"></script>
 </head>
 <body id="case">
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-    <symbol id="out" viewBox="0 0 24 24"><path d="M5.5 18.5 18.5 5.5M6 5.5h12.5V18"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2.5 4.5v14C6 18 9 18 12 20m0-14c3-2 6-2 9.5-1.5v14C18 18 15 18 12 20zm0 0v14"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
-    <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0c1.3 8.7 3.4 10.8 12 12-8.6 1.2-10.7 3.3-12 12C10.7 15.3 8.6 13.2 0 12 8.6 10.8 10.7 8.7 12 0Z"/></symbol>
-    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 20V4a1 1 0 0 1 1-1h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Zm8-17v6h6M8.5 13h7m-7 4h5"/></symbol>
-    <symbol id="boundary" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 4 3 8 8 11 5-3 8-7 8-11V5zm0 5v5m0 4v.2"/></symbol>
-  </svg>
-  <a class="skip" href="#examples">跳到问答示例</a>
-  <header>
-    <div class="frame bar">
-      <a class="brand" href="#case"><img src="assets/leafbook.svg" width="42" height="40" alt="">忘忧知策</a>
-      <nav aria-label="页面导航">
-        <a href="#case" aria-current="location">项目概览</a>
-        <a href="#examples">问答示例</a>
-        <a href="#tech">技术选型</a>
-      </nav>
-      <a class="library" href="qa/#/knowledge-bases"><svg><use href="#book"/></svg>浏览知识库<svg><use href="#out"/></svg></a>
-    </div>
+  <header class="frame">
+    <a class="brand" href="#case"><img src="assets/project.svg" alt="" width="36" height="36">忘忧知策</a>
+    <a class="library" href="qa/#/knowledge-bases">浏览知识库<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </header>
-  <main>
+  <main class="frame">
     <section class="hero" aria-labelledby="name">
-      <div class="art" aria-hidden="true">
-        <img src="assets/folio.webp" alt="" width="1923" height="818" fetchpriority="high">
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      </div>
-      <div class="frame">
-        <div class="intro">
-          <div class="eyebrow"><span></span>AI 财税知识库</div>
-          <h1 id="name">财税问答<span>，</span><br><em>有据可查<span>。</span></em></h1>
-          <p>从 <strong>22</strong> 份官方资料中查找财税政策和上海办税指南。点击回答里的引用，直接核对原文。</p>
-          <div class="actions">
-            <a class="start" href="qa/">开始问答 <svg><use href="#go"/></svg></a>
-            <a class="see" href="#examples"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.8v8.4m-3.5-3.5 3.5 3.5 3.5-3.5"/></svg>查看示例</a>
-          </div>
+      <div class="copy">
+        <h1 id="name">AI 财税<span>问答助手</span></h1>
+        <p>忘忧知策采用检索增强生成（RAG），从 22 份官方资料中检索财税政策和上海办税指南，回答时附上原文出处。</p>
+        <div class="actions">
+          <a class="start" href="qa/">开始问答<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a class="jump" href="#tech">技术选型<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
         </div>
       </div>
+      <img class="river" src="assets/river.svg" alt="" width="560" height="220">
     </section>
-
-    <section id="examples" class="frame examples" aria-labelledby="example-title">
-      <div class="example-head">
-        <h2 id="example-title"><svg><use href="#spark"/></svg>问答示例</h2>
-        <div class="choices" role="group" aria-label="选择示例问题">
-          <button aria-pressed="true" aria-controls="proof">完税证明</button>
-          <button aria-pressed="false" aria-controls="returns">申报表导出</button>
-          <button aria-pressed="false" aria-controls="region">跨地区提问</button>
-        </div>
-      </div>
-      <article id="proof" class="example">
-        <div class="answer">
-          <h3>上海电子税务局如何下载文书式完税证明 PDF？</h3>
-          <p>开具成功后，点击「完税证明下载（PDF格式）」即可保存文件。需要纸质版时，选择「完税证明打印」。<a class="ref" aria-label="定位到下载步骤原文" href="#proof-text">1</a></p>
-          <a class="try" href="qa/#/qa?draft=上海电子税务局如何下载文书式完税证明%20PDF？">带入问答<svg><use href="#go"/></svg></a>
-        </div>
-        <aside class="document" id="proof-text" tabindex="-1" aria-label="完税证明的出处">
-          <div class="source"><svg><use href="#paper"/></svg>上海税务 <span>2024.08.20</span></div>
-          <h4>新电子税局相关热点问答</h4>
-          <blockquote>可点击〖<mark>完税证明下载（PDF格式）</mark>〗，下载税收完税证明……</blockquote>
-          <a href="https://shanghai.chinatax.gov.cn/zcfw/rdwd/202408/t473011.html" target="_blank" rel="noopener noreferrer">查看官方原文<svg><use href="#out"/></svg></a>
-        </aside>
-      </article>
-      <article id="returns" class="example" hidden>
-        <div class="answer">
-          <h3>上海电子税务局怎么导出每页都带章的申报表？</h3>
-          <p>进入「地方特色」里的「特色查询」，打开申报信息查询。筛选申报表后点「批量导出」，每页都会带有税务机关业务受理章。<a class="ref" aria-label="定位到导出步骤原文" href="#return-text">1</a></p>
-          <a class="try" href="qa/#/qa?draft=上海电子税务局怎么导出每页都带章的申报表？">带入问答<svg><use href="#go"/></svg></a>
-        </div>
-        <aside class="document" id="return-text" tabindex="-1" aria-label="申报表导出的出处">
-          <div class="source"><svg><use href="#paper"/></svg>上海税务 <span>2025.12.17</span></div>
-          <h4>新电子税局如何导出有税务局的章的申报表？</h4>
-          <blockquote>该功能下载的申报表<mark>每一页</mark>带有税务机关业务受理章。</blockquote>
-          <a href="https://shanghai.chinatax.gov.cn/jstax/ztzl/yshj/sycz/202512/t478702.html" target="_blank" rel="noopener noreferrer">查看官方原文<svg><use href="#out"/></svg></a>
-        </aside>
-      </article>
-      <article id="region" class="example" hidden>
-        <div class="answer">
-          <h3>杭州电子税务局怎么下载完税证明？</h3>
-          <p>库中只有上海电子税务局操作指南，无法核实其他地区的菜单。请在当地税务机关官网查询。</p>
-          <a class="try" href="qa/#/qa?draft=杭州电子税务局怎么下载完税证明？">带入问答<svg><use href="#go"/></svg></a>
-        </div>
-        <aside class="document limit" aria-label="拒答原因">
-          <div class="source"><svg><use href="#boundary"/></svg>适用范围检查</div>
-          <h4>为什么没有给出操作步骤？</h4>
-          <p>问题指定了杭州，而收录的办税指南适用于上海。系统识别到地区不符，停止生成，避免引用错误的操作路径。</p>
-          <a href="qa/#/knowledge-bases">查看已收录资料<svg><use href="#go"/></svg></a>
-        </aside>
-      </article>
-    </section>
-
-    <section id="tech" class="frame technology" aria-labelledby="tech-title">
-      <div class="section-head">
-        <h2 id="tech-title">技术选型</h2>
-        <a href="details.html#project">工程实现与评测<svg><use href="#out"/></svg></a>
-      </div>
-      <div class="tech-grid">
-        <div class="process">
-          <p class="summary">忘忧知策采用检索增强生成（RAG）。先找到相关条款，再让模型结合原文作答。</p>
-          <div class="steps">
-            <div>
-              <h3><button aria-expanded="true" aria-controls="search"><span>01</span>混合检索与重排<svg><use href="#down"/></svg></button></h3>
-              <p id="search"><b>BM25</b> 适合匹配文号，向量检索把日常问法与政策术语联系起来。<b>RRF</b> 合并两路排名，再用 <b>BGE</b> 重排候选条款。</p>
-            </div>
-            <div>
-              <h3><button aria-expanded="false" aria-controls="citation"><span>02</span>答案与引用校验<svg><use href="#down"/></svg></button></h3>
-              <p id="citation" hidden>在线版核对回答中的引用编号和关键数值。校验失败时只展示原文。用 <b>Vue 3</b> 和 <b>TypeScript</b> 构建的工作台支持在侧栏对照阅读。</p>
-            </div>
-            <div>
-              <h3><button aria-expanded="false" aria-controls="deploy"><span>03</span>本地与在线部署<svg><use href="#down"/></svg></button></h3>
-              <p id="deploy" hidden>本地版用 <b>ONNX Runtime</b> 在 CPU 上执行检索和重排，<b>FastAPI</b> 调用 <b>DeepSeek API</b>，通过 SSE 流式输出。在线版用 <b>Cloudflare Workers AI</b> 运行 GLM-4.7-Flash，超时可切换到查原文。</p>
-            </div>
-            <div>
-              <h3><button aria-expanded="false" aria-controls="evaluation"><span>04</span>检索与回答评测<svg><use href="#down"/></svg></button></h3>
-              <p id="evaluation" hidden>逐题对照命中的条款、送给模型的原文和最终引用，定位漏答发生在哪一步。<a href="details.html#debug">查看完税证明漏答的三轮复测<svg><use href="#out"/></svg></a></p>
-            </div>
+    <section id="tech" class="project" aria-labelledby="stack">
+      <div class="tech">
+        <h2 id="stack">技术选型</h2>
+        <dl>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M3 9h18M9 10v9M6 6.5h.1"/></svg>问答界面</dt>
+            <dd>用 <strong>Vue 3</strong> 和 <strong>TypeScript</strong> 构建问答工作台。点击引用编号，侧栏就会打开对应原文，方便对照阅读。</dd>
           </div>
-        </div>
-        <figure aria-label="本地版工作台预览">
-          <a class="preview" href="assets/wy-trace.png" aria-label="放大检索过程截图">
-            <img id="screen" src="assets/wy-trace.png" alt="检索过程" width="1440" height="900" loading="lazy">
-            <span aria-hidden="true"><svg><use href="#expand"/></svg></span>
-          </a>
-          <figcaption>
-            <span aria-live="polite">本地版 · 检索过程</span>
-            <div class="pager" role="group" aria-label="切换界面截图">
-              <button aria-label="上一张截图"><svg><use href="#go"/></svg></button>
-              <button aria-label="下一张截图"><svg><use href="#go"/></svg></button>
-            </div>
-          </figcaption>
-        </figure>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>混合检索与重排</dt>
+            <dd><strong>BM25</strong> 按文号查找文件，向量检索让日常说法也能匹配政策术语。<strong>RRF</strong> 合并两路排名，再由 <strong>BGE</strong> 按相关性重排条款。</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 19A5 5 0 0 1 5 9.3a7 7 0 0 1 13.5 1 4.4 4.4 0 0 1-.5 8.7Z"/><path d="m9 13 2 2 4-4"/></svg>在线体验版</dt>
+            <dd>通过 <strong>Cloudflare Workers AI</strong> 调用 <strong>GLM-4.7-Flash</strong>。回答中的引用编号或数值未通过校验时，页面只展示原文。</dd>
+          </div>
+          <div>
+            <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8m-4-4v4M7 8l2 2-2 2m5 0h4"/></svg>本地版</dt>
+            <dd><strong>ONNX Runtime</strong> 让向量和重排模型在 CPU 上运行。<strong>FastAPI</strong> 调用 <strong>DeepSeek API</strong>，通过 SSE 流式输出。</dd>
+          </div>
+        </dl>
+        <a class="more" href="details.html#project">查看技术演示与评测<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
+      <figure aria-label="忘忧知策界面预览">
+        <div class="tabs" role="group" aria-label="切换界面预览">
+          <button type="button" aria-pressed="true" data-view="trace" data-note="印花税试算时，程序先核对税基和税率的依据，再计算税额。">问答示例</button>
+          <button type="button" aria-pressed="false" data-view="sources" data-note="点开引用编号，核对回答所依据的《印花税法》原文。">原文引用</button>
+          <button type="button" aria-pressed="false" data-view="assistant" data-note="选择「查原文」，跳过模型生成，直接浏览条款。">提问界面</button>
+        </div>
+        <a class="preview" href="assets/wy-trace.png" aria-label="放大问答示例">
+          <img id="screen" src="assets/wy-trace.png" alt="问答示例" width="1440" height="900" fetchpriority="high">
+          <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span>
+        </a>
+        <figcaption>本地版预览<span aria-live="polite">印花税试算时，程序先核对税基和税率的依据，再计算税额。</span></figcaption>
+      </figure>
     </section>
   </main>
-  <footer class="frame">
-    <a href="qa/#/knowledge-bases"><svg class="footer-book"><use href="#book"/></svg>浏览知识库</a>
-    <a href="#case">回到顶部<svg><use href="#go"/></svg></a>
-  </footer>
   <dialog aria-label="放大预览">
     <form method="dialog"><button aria-label="关闭预览" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
     <img id="full" alt="">
